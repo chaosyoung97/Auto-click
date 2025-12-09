@@ -35,8 +35,8 @@ class AutoClickApp:
             root: Tkinter 根窗口
         """
         self.root = root
-        self.root.title("自动点击工具 - 增强版")
-        self.root.geometry("900x650")
+        self.root.title("自动点击工具")
+        self.root.geometry("700x550")
         self.root.resizable(True, True)
         
         # 初始化组件
@@ -106,16 +106,16 @@ class AutoClickApp:
         delay_frame = ttk.Frame(time_frame)
         delay_frame.grid(row=0, column=0, sticky=tk.W, pady=(0, 5))
         
-        ttk.Label(delay_frame, text="延迟执行:").pack(side=tk.LEFT, padx=(0, 5))
+        ttk.Label(delay_frame, text="延迟:").pack(side=tk.LEFT, padx=(0, 5))
         self.delay_sec_var = tk.StringVar(value="5")
-        ttk.Entry(delay_frame, textvariable=self.delay_sec_var, width=8).pack(side=tk.LEFT, padx=(0, 5))
-        ttk.Label(delay_frame, text="秒").pack(side=tk.LEFT, padx=(0, 10))
+        ttk.Entry(delay_frame, textvariable=self.delay_sec_var, width=6).pack(side=tk.LEFT, padx=(0, 2))
+        ttk.Label(delay_frame, text="秒").pack(side=tk.LEFT, padx=(0, 5))
         
         self.delay_ms_var = tk.StringVar(value="0")
-        ttk.Entry(delay_frame, textvariable=self.delay_ms_var, width=8).pack(side=tk.LEFT, padx=(0, 5))
-        ttk.Label(delay_frame, text="毫秒后").pack(side=tk.LEFT, padx=(0, 10))
+        ttk.Entry(delay_frame, textvariable=self.delay_ms_var, width=6).pack(side=tk.LEFT, padx=(0, 2))
+        ttk.Label(delay_frame, text="毫秒").pack(side=tk.LEFT, padx=(0, 10))
         
-        ttk.Button(delay_frame, text="添加延迟任务", command=self._add_delay_task).pack(side=tk.LEFT, padx=(10, 0))
+        ttk.Button(delay_frame, text="添加任务", command=self._add_delay_task).pack(side=tk.LEFT, padx=(5, 0))
         
         # 分隔线
         ttk.Separator(time_frame, orient=tk.HORIZONTAL).grid(row=1, column=0, sticky=(tk.W, tk.E), pady=10)
@@ -124,29 +124,29 @@ class AutoClickApp:
         specific_frame = ttk.Frame(time_frame)
         specific_frame.grid(row=2, column=0, sticky=tk.W)
         
-        ttk.Label(specific_frame, text="指定时间:").pack(side=tk.LEFT, padx=(0, 5))
+        ttk.Label(specific_frame, text="定时:").pack(side=tk.LEFT, padx=(0, 5))
         
         # 小时
         self.hour_var = tk.StringVar(value=str(datetime.now().hour))
-        ttk.Spinbox(specific_frame, from_=0, to=23, textvariable=self.hour_var, width=5).pack(side=tk.LEFT, padx=2)
-        ttk.Label(specific_frame, text="时").pack(side=tk.LEFT, padx=2)
+        ttk.Spinbox(specific_frame, from_=0, to=23, textvariable=self.hour_var, width=4).pack(side=tk.LEFT, padx=1)
+        ttk.Label(specific_frame, text=":").pack(side=tk.LEFT)
         
         # 分钟
         self.minute_var = tk.StringVar(value=str(datetime.now().minute))
-        ttk.Spinbox(specific_frame, from_=0, to=59, textvariable=self.minute_var, width=5).pack(side=tk.LEFT, padx=2)
-        ttk.Label(specific_frame, text="分").pack(side=tk.LEFT, padx=2)
+        ttk.Spinbox(specific_frame, from_=0, to=59, textvariable=self.minute_var, width=4).pack(side=tk.LEFT, padx=1)
+        ttk.Label(specific_frame, text=":").pack(side=tk.LEFT)
         
         # 秒
         self.second_var = tk.StringVar(value="0")
-        ttk.Spinbox(specific_frame, from_=0, to=59, textvariable=self.second_var, width=5).pack(side=tk.LEFT, padx=2)
-        ttk.Label(specific_frame, text="秒").pack(side=tk.LEFT, padx=2)
+        ttk.Spinbox(specific_frame, from_=0, to=59, textvariable=self.second_var, width=4).pack(side=tk.LEFT, padx=1)
+        ttk.Label(specific_frame, text=".").pack(side=tk.LEFT)
         
         # 毫秒
         self.millisecond_var = tk.StringVar(value="0")
-        ttk.Spinbox(specific_frame, from_=0, to=999, textvariable=self.millisecond_var, width=5).pack(side=tk.LEFT, padx=2)
-        ttk.Label(specific_frame, text="毫秒").pack(side=tk.LEFT, padx=2)
+        ttk.Spinbox(specific_frame, from_=0, to=999, textvariable=self.millisecond_var, width=4).pack(side=tk.LEFT, padx=1)
+        ttk.Label(specific_frame, text="ms").pack(side=tk.LEFT, padx=(2, 10))
         
-        ttk.Button(specific_frame, text="添加定时任务", command=self._add_specific_task).pack(side=tk.LEFT, padx=(10, 0))
+        ttk.Button(specific_frame, text="添加任务", command=self._add_specific_task).pack(side=tk.LEFT, padx=(5, 0))
         
         # === 任务列表区域 ===
         task_frame = ttk.LabelFrame(main_frame, text="任务列表", padding="10")
@@ -167,12 +167,12 @@ class AutoClickApp:
         self.task_tree.heading('status', text='状态')
         
         # 设置列宽
-        self.task_tree.column('id', width=150)
-        self.task_tree.column('click_type', width=60)
-        self.task_tree.column('position', width=100)
-        self.task_tree.column('time', width=180)
-        self.task_tree.column('countdown', width=120)
-        self.task_tree.column('status', width=80)
+        self.task_tree.column('id', width=120)
+        self.task_tree.column('click_type', width=50)
+        self.task_tree.column('position', width=80)
+        self.task_tree.column('time', width=150)
+        self.task_tree.column('countdown', width=100)
+        self.task_tree.column('status', width=60)
         
         # 配置标签颜色
         self.task_tree.tag_configure('warning', foreground='red')

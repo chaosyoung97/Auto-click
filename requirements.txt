@@ -1,1 +1,3 @@
 schedule
+py2app
+pynput
