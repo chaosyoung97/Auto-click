@@ -26,3 +26,8 @@ config.json
 
 # Build artifacts
 *.app
+
+# Test and documentation (local only)
+tests/
+docs/
+COMMIT_MSG.txt
