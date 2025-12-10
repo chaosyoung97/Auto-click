@@ -36,8 +36,21 @@ class AutoClickApp:
         """
         self.root = root
         self.root.title("自动点击工具")
-        self.root.geometry("700x550")
+        
+        # 计算屏幕中央位置
+        window_width = 700
+        window_height = 550
+        screen_width = root.winfo_screenwidth()
+        screen_height = root.winfo_screenheight()
+        x_c = (screen_width - window_width) // 2
+        y_c = (screen_height - window_height) // 2
+        
+        self.root.geometry(f"{window_width}x{window_height}+{x_c}+{y_c}")
         self.root.resizable(True, True)
+        
+        # 使用标准方式将窗口带到前台
+        self.root.lift()
+        self.root.focus_force()
         
         # 初始化组件
         self.executor = ClickExecutor()
@@ -57,6 +70,17 @@ class AutoClickApp:
     
     def _create_ui(self) -> None:
         """创建用户界面"""
+        # 配置全局样式
+        style = ttk.Style()
+        # 针对 Treeview 设置白色字体和深色背景
+        style.configure("Treeview", 
+                       foreground="white", 
+                       background="#333333", 
+                       fieldbackground="#333333")
+        style.map("Treeview", 
+                 background=[('selected', '#007ACC')],
+                 foreground=[('selected', 'white')])
+        
         # 主容器
         main_frame = ttk.Frame(self.root, padding="10")
         main_frame.grid(row=0, column=0, sticky=(tk.W, tk.E, tk.N, tk.S))
@@ -175,8 +199,8 @@ class AutoClickApp:
         self.task_tree.column('status', width=60)
         
         # 配置标签颜色
-        self.task_tree.tag_configure('warning', foreground='red')
-        self.task_tree.tag_configure('normal', foreground='black')
+        self.task_tree.tag_configure('warning', foreground='#FF5555')  # 亮红色
+        self.task_tree.tag_configure('normal', foreground='white')     # 白色
         
         # 添加滚动条
         scrollbar = ttk.Scrollbar(task_frame, orient=tk.VERTICAL, command=self.task_tree.yview)
